@@ -1,5 +1,5 @@
 import { dogPhotoUrl } from "./dog-photos.mjs?v=20261102-avatar-fix";
-import { loadLiveDashboard } from "./dashboard-data.mjs?v=20261124-max-priority";
+import { loadLiveDashboard } from "./dashboard-data.mjs?v=20261129-date-fix";
 
 const $ = (id) => document.getElementById(id);
 const refreshBtn = $("refresh-btn");
