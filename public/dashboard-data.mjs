@@ -101,7 +101,7 @@ export function parseWalks(table) {
 }
 
 function priorityTier(dog) {
-  if (normalizeDogName(dog.dog) === "ricky") return 0;
+  if (["ricky", "prissy"].includes(normalizeDogName(dog.dog))) return 3;
   if (normalizeDogName(dog.dog) === "max") return 1;
   if (/PARASITE/i.test(dog.notes)) return 2;
   return 3;
