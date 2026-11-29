@@ -41,8 +41,14 @@ export function parseGoogleDate(value) {
   const raw = String(value ?? "").trim();
   if (!raw) return null;
   // Some Sheets GViz columns expose serial date numbers instead of Date(...).
-  if (typeof value === "number" && Number.isFinite(value)) {
-    return isoDate(new Date(Date.UTC(1899, 11, 30) + Math.floor(value) * 86400000));
+  if (/^\d{5}(?:\.\d+)?$/.test(raw) && Number.isFinite(Number(raw))) {
+    return isoDate(new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(raw)) * 86400000));
+  }
+  const numeric = raw.match(/^(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})\/(\d{1,2})\/(\d{4}))(?:[ T].*)?$/);
+  if (numeric) {
+    const y = Number(numeric[1] || numeric[6]), m = Number(numeric[2] || numeric[4]), d = Number(numeric[3] || numeric[5]);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? isoDate(date) : null;
   }
   const gviz = raw.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})(?:,\d{1,2},\d{1,2},\d{1,2})?\)$/);
   if (gviz) return `${gviz[1]}-${String(Number(gviz[2]) + 1).padStart(2, "0")}-${String(Number(gviz[3])).padStart(2, "0")}`;
