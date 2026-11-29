@@ -108,9 +108,8 @@ function priorityTier(dog) {
 }
 
 function prioritySort(a, b) {
-  return priorityTier(a) - priorityTier(b)
+  return a.walksLast14Days - b.walksLast14Days
     || Number(a.walkedToday) - Number(b.walkedToday)
-    || a.walksLast14Days - b.walksLast14Days
     || String(a.lastWalkDate || "0000-00-00").localeCompare(String(b.lastWalkDate || "0000-00-00"))
     || a.dog.localeCompare(b.dog, undefined, { sensitivity: "base" });
 }
@@ -168,7 +167,7 @@ export function buildDashboard(walks, currentDogs, today = shelterToday()) {
     },
     priorityDogs,
     otherDogs,
-    dogs: [...priorityDogs, ...otherDogs],
+    dogs: ranked,
     updatedAt: new Date().toISOString(),
     source: "google_sheet",
     currentDogsConfigured: true,
