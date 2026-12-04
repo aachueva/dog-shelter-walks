@@ -101,7 +101,8 @@ export function parseWalks(table) {
 }
 
 function priorityTier(dog) {
-  if (["ricky", "prissy"].includes(normalizeDogName(dog.dog))) return 3;
+  if (normalizeDogName(dog.dog) === "prissy") return 0;
+  if (normalizeDogName(dog.dog) === "ricky") return 3;
   if (normalizeDogName(dog.dog) === "max") return 1;
   if (/PARASITE/i.test(dog.notes)) return 2;
   return 3;
@@ -152,7 +153,7 @@ export function buildDashboard(walks, currentDogs, today = shelterToday()) {
   const ranked = dogs.sort(prioritySort);
   for (const dog of ranked) dog.priority = priorityTier(dog) < 3;
 
-  const priorityDogs = ranked.filter((dog) => dog.priority);
+  const priorityDogs = ranked.filter((dog) => dog.priority).sort((a, b) => Number(normalizeDogName(b.dog) === "prissy") - Number(normalizeDogName(a.dog) === "prissy") || prioritySort(a, b));
   const otherDogs = ranked.filter((dog) => !dog.priority);
   return {
     today,
