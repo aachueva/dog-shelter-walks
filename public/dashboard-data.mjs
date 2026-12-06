@@ -100,16 +100,19 @@ export function parseWalks(table) {
   return walks;
 }
 
+function isDeprioritized(dog) {
+  return dog.walkedToday || normalizeDogName(dog.dog) === "prissy" || /do not walk until cleared/i.test(dog.notes);
+}
+
 function priorityTier(dog) {
-  if (normalizeDogName(dog.dog) === "prissy") return 0;
-  if (normalizeDogName(dog.dog) === "ricky") return 3;
-  if (normalizeDogName(dog.dog) === "max") return 1;
-  if (/PARASITE/i.test(dog.notes)) return 2;
-  return 3;
+  if (isDeprioritized(dog)) return 3;
+  return dog.daysSinceWalk == null || dog.daysSinceWalk >= 7 ? 0 : 3;
 }
 
 function prioritySort(a, b) {
-  return a.walksLast14Days - b.walksLast14Days
+  return Number(isDeprioritized(a)) - Number(isDeprioritized(b))
+    || String(a.lastWalkDate || "0000-00-00").localeCompare(String(b.lastWalkDate || "0000-00-00"))
+    || a.walksLast14Days - b.walksLast14Days
     || Number(a.walkedToday) - Number(b.walkedToday)
     || String(a.lastWalkDate || "0000-00-00").localeCompare(String(b.lastWalkDate || "0000-00-00"))
     || a.dog.localeCompare(b.dog, undefined, { sensitivity: "base" });
@@ -153,7 +156,7 @@ export function buildDashboard(walks, currentDogs, today = shelterToday()) {
   const ranked = dogs.sort(prioritySort);
   for (const dog of ranked) dog.priority = priorityTier(dog) < 3;
 
-  const priorityDogs = ranked.filter((dog) => dog.priority).sort((a, b) => Number(normalizeDogName(b.dog) === "prissy") - Number(normalizeDogName(a.dog) === "prissy") || prioritySort(a, b));
+  const priorityDogs = ranked.filter((dog) => dog.priority).sort(prioritySort);
   const otherDogs = ranked.filter((dog) => !dog.priority);
   return {
     today,
