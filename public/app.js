@@ -132,7 +132,7 @@ function renderHeatmap(data) {
   container.innerHTML = "";
   const grid = document.createElement("div");
   grid.className = "heatmap-grid";
-  grid.style.gridTemplateColumns = `minmax(104px, 1fr) repeat(${data.dates.length}, 34px)`;
+  grid.style.gridTemplateColumns = `minmax(132px, 1fr) repeat(${data.dates.length}, 34px)`;
 
   const corner = document.createElement("div");
   corner.className = "heat-corner";
@@ -148,10 +148,10 @@ function renderHeatmap(data) {
     grid.appendChild(header);
   });
 
-  data.dogs.forEach((dog) => {
+  data.dogs.forEach((dog, index) => {
     const label = document.createElement("div");
     label.className = `heat-dog ${dog.priority ? "priority" : ""}`;
-    label.innerHTML = `${dogAvatar(dog.dog)}<span>${escapeHtml(dog.dog)}</span>`;
+    label.innerHTML = `${dogAvatar(dog.dog)}<span>${index + 1}. ${escapeHtml(dog.dog)}</span>`;
     grid.appendChild(label);
     data.dates.forEach((isoDate) => {
       const count = dog.dailyCounts[isoDate] || 0;
