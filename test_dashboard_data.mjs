@@ -23,13 +23,13 @@ test("builds the dashboard from current dogs and wide walk history", () => {
   const dashboard = buildDashboard(parseWalks(walksTable), parseCurrentDogs(dogsTable), "2026-09-20");
   assert.equal(dashboard.summary.totalDogs, 4);
   assert.equal(dashboard.summary.walkedToday, 1);
-  assert.deepEqual(dashboard.priorityDogs.map((dog) => dog.dog), ["Pixie", "Puck"]);
+  assert.deepEqual(dashboard.priorityDogs.map((dog) => dog.dog), ["Pixie", "Puck", "Duke"]);
   assert.equal(dashboard.dogs.some((dog) => dog.dog === "Former Dog"), false);
 });
 
- test("seven-day priority excludes Prissy, walked dogs and restricted dogs", () => {
+ test("14-day priority includes ties and excludes walked and restricted dogs", () => {
   const roster = ["Max", "Prissy", "Melo", "Ricky", "Fable", {dog:"Aspen",notes:"Do not walk until cleared"}];
   const walks = [{dog:"Max",date:"2026-12-05"},{dog:"Ricky",date:"2026-11-28"},{dog:"Fable",date:"2026-11-29"}];
   const dashboard = buildDashboard(walks, roster, "2026-12-05");
-  assert.deepEqual(dashboard.priorityDogs.map(d => d.dog), ["Melo","Ricky"]);
+  assert.deepEqual(dashboard.priorityDogs.map(d => d.dog), ["Melo","Prissy","Ricky","Fable"]);
 });
