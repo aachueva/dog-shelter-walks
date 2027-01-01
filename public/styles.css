@@ -118,12 +118,12 @@ h3 { margin-bottom: 3px; font-size: 1.08rem; }
   box-shadow: var(--shadow);
 }
 .priority-card.zero-walks {
-  background: linear-gradient(145deg, #fff0ed, #f8d4cf);
-  border: 1.5px solid #df796d;
+  background: linear-gradient(145deg, #fff3df, #f9d6a5);
+  border: 1.5px solid #e5a45e;
 }
-.priority-card.zero-walks .priority-rank { background: #b9382e; }
-.priority-card.zero-walks .priority-reason { color: #773f38; }
-.priority-card.zero-walks .recent-count { color: #a62f27; }
+.priority-card.zero-walks .priority-rank { background: #b76116; }
+.priority-card.zero-walks .priority-reason { color: #784818; }
+.priority-card.zero-walks .recent-count { color: #94500d; }
 .priority-card::after {
   position: absolute;
   right: -20px;
@@ -206,10 +206,10 @@ h3 { margin-bottom: 3px; font-size: 1.08rem; }
   border-radius: 13px;
 }
 .dog-row.zero-walks:not(.walked) {
-  background: #fff0ed;
-  border-color: #df796d;
+  background: #fff3df;
+  border-color: #e5a45e;
 }
-.dog-row.zero-walks:not(.walked) .dog-total strong { color: #a62f27; }
+.dog-row.zero-walks:not(.walked) .dog-total strong { color: #94500d; }
 .dog-row.walked { background: #f0f7f1; }
 .dog-state {
   display: grid;
