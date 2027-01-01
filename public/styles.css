@@ -310,7 +310,7 @@ footer {
   border-color: #b6d4bf;
 }
 
-/* Parasite precautions are red; other walker cautions are amber. */
+/* No-walking restrictions are red; parasite precautions are orange; other cautions are amber. */
 .walker-alert.warning, .dog-main p.walker-alert.warning {
   color: #8b1e1e;
   background: #ffe3e3;
@@ -320,4 +320,10 @@ footer {
   color: #7c4700;
   background: #fff2cf;
   border: 1px solid #e7a83b;
+}
+
+.walker-alert.parasite, .dog-main p.walker-alert.parasite {
+  color: #8a4111;
+  background: #fff0dc;
+  border: 1px solid #df8c3c;
 }
