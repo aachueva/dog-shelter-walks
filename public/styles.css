@@ -327,3 +327,12 @@ footer {
   background: #fff0dc;
   border: 1px solid #df8c3c;
 }
+
+/* Red is reserved for dogs with a no-walking restriction, even after a walk. */
+.priority-card.walk-hold, .dog-row.walk-hold {
+  background: #fff0ed;
+  border: 2px solid #d32f2f;
+}
+.priority-card.walk-hold .priority-rank, .dog-row.walk-hold .dog-state { background: #b9382e; }
+.priority-card.walk-hold .recent-count, .dog-row.walk-hold .dog-total strong { color: #8b1e1e; }
+.heat-dog.walk-hold { color: #8b1e1e; background: #ffe3e3; }
