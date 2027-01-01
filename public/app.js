@@ -76,18 +76,21 @@ function dogAvatar(name) {
 }
 
 // All walker notes are maintained in column B of the Current Dogs sheet.
+function hasWalkHold(notes) {
+  return /\b(?:do not walk|no walks?)\b/i.test(String(notes || ""));
+}
 function dogWalkerAlert(dog) {
   const notes = String(dog.notes || "").trim();
   if (!notes) return "";
   return notes.split(/\n+/).filter(Boolean).map((note) => {
-    const level = /\b(?:do not walk|no walks?)\b/i.test(note) ? "warning" : /PARASITE/i.test(note) ? "parasite" : "caution";
+    const level = hasWalkHold(note) ? "warning" : /PARASITE/i.test(note) ? "parasite" : "caution";
     return `<p class="walker-alert ${level}" role="note"><strong>⚠️ Walker note:</strong> ${escapeHtml(note)}</p>`;
   }).join("");
 }
 
 function renderPriorityCard(dog, rank) {
   const article = document.createElement("article");
-  article.className = `priority-card ${dog.walksLast14Days === 0 ? "zero-walks" : ""}`;
+  article.className = `priority-card ${hasWalkHold(dog.notes) ? "walk-hold" : dog.walksLast14Days === 0 ? "zero-walks" : ""}`;
   const feedbackUrl = escapeHtml(dogFeedbackUrl(dog.dog));
   article.innerHTML = `
     <div class="priority-rank" aria-label="Priority ${rank}">${rank}</div>
@@ -103,7 +106,7 @@ function renderPriorityCard(dog, rank) {
 
 function renderDogRow(dog) {
   const article = document.createElement("article");
-  article.className = `dog-row ${dog.walkedToday ? "walked" : ""} ${dog.walksLast14Days === 0 ? "zero-walks" : ""}`;
+  article.className = `dog-row ${dog.walkedToday ? "walked" : ""} ${hasWalkHold(dog.notes) ? "walk-hold" : dog.walksLast14Days === 0 ? "zero-walks" : ""}`;
   const feedbackUrl = escapeHtml(dogFeedbackUrl(dog.dog));
   article.innerHTML = `
     <div class="dog-state" aria-hidden="true">${dog.walkedToday ? "✓" : ""}</div>
@@ -150,7 +153,7 @@ function renderHeatmap(data) {
 
   data.dogs.forEach((dog, index) => {
     const label = document.createElement("div");
-    label.className = `heat-dog ${dog.priority ? "priority" : ""}`;
+    label.className = `heat-dog ${hasWalkHold(dog.notes) ? "walk-hold" : dog.priority ? "priority" : ""}`;
     label.innerHTML = `${dogAvatar(dog.dog)}<span>${index + 1}. ${escapeHtml(dog.dog)}</span>`;
     grid.appendChild(label);
     data.dates.forEach((isoDate) => {
